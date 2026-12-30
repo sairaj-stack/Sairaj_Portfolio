@@ -1,0 +1,51 @@
+/* Cinematic layer. Delete the fx.css and fx.js lines in index.html to undo. */
+body{overflow-x:clip}
+.fx-vignette,.fx-grain{position:fixed;pointer-events:none}
+.fx-vignette{inset:0;z-index:18;background:radial-gradient(ellipse 85% 75% at 50% 48%,transparent 55%,#02030a99)}
+.fx-grain{inset:-100px;z-index:50;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Editorial spreads replace the boxed cards */
+.project-grid{grid-template-columns:1fr;gap:clamp(72px,10vw,150px)}
+.project[hidden]{display:none}
+.project,.project:hover,.js .project.visible:hover,.role-card,.skills-panel,.contact-card{background:none;border:0;border-radius:0;box-shadow:none}
+.js .project.visible:hover{transform:none}
+.role-card,.skills-panel,.contact-card{border-top:1px solid var(--line);padding-inline:0}
+.project-content h3{font-size:clamp(1.8rem,3.6vw,3.2rem)}
+@media(min-width:761px){
+  .project{display:grid;grid-template-columns:1.4fr 1fr;align-items:end;gap:clamp(28px,4vw,64px)}
+  .project:nth-child(even){grid-template-columns:1fr 1.4fr}
+  .project:nth-child(even) .project-image{order:2}
+  .project-content{padding:0 0 8px}
+}
+
+/* Opening titles */
+html.fx .identity>*{animation:fx-rise 1.3s cubic-bezier(.16,1,.3,1) both}
+html.fx .identity>:nth-child(2){animation-delay:.18s}
+html.fx .identity>:nth-child(3){animation-delay:.34s}
+html.fx .identity>:nth-child(4){animation-delay:.5s}
+@keyframes fx-rise{from{opacity:0;translate:0 34px;filter:blur(12px)}}
+html.fx body::before,html.fx body::after{content:"";position:fixed;left:0;right:0;height:11vh;background:#000;z-index:40;pointer-events:none;animation:fx-bars 1.5s .25s cubic-bezier(.76,0,.18,1) forwards}
+html.fx body::before{top:0;transform-origin:top}
+html.fx body::after{bottom:0;transform-origin:bottom}
+@keyframes fx-bars{to{transform:scaleY(0)}}
+html.fx .scenery img{animation:fx-drift 24s ease-in-out infinite alternate}
+@keyframes fx-drift{to{scale:1.09;translate:-1.2% -.8%}}
+html.fx .portrait{translate:calc(var(--mx,0)*14px) calc(var(--my,0)*10px);transition:translate .6s ease-out}
+html.fx .fx-grain{animation:fx-grain .8s steps(6) infinite}
+@keyframes fx-grain{20%{transform:translate(-40px,30px)}40%{transform:translate(50px,-20px)}60%{transform:translate(-20px,-60px)}80%{transform:translate(60px,40px)}}
+
+/* Scroll-scrubbed: --p runs 0 to 1 as each element enters */
+html.fx .js-dolly{scale:calc(.9 + .1*var(--p,1));translate:0 calc((1 - var(--p,1))*70px);opacity:calc(.25 + .75*var(--p,1));transform-origin:50% 0}
+html.fx .section-heading h2,html.fx .contact-main h2{clip-path:inset(-20% calc((1 - var(--p,1))*105%) -25% -8%)}
+html.fx .project-image{clip-path:inset(calc((1 - var(--p,1))*22%) calc((1 - var(--p,1))*14%))}
+html.fx .project-content{translate:0 calc((1 - var(--p,1))*90px)}
+html.fx .project-image .art-image{filter:saturate(calc(.2 + .8*var(--p,1)))}
+@media print{.fx-vignette,.fx-grain,body::before,body::after{display:none!important}}
+
+/* Film backdrop: one continuous shot behind the page */
+.fx-film{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html:not(.fx) .fx-film{display:none}
+html.fx .experience-section,html.fx .contact-section,html.fx #work,html.fx #about{background:transparent}
+html.fx main>.section{text-shadow:0 1px 14px #03040ccc}
+html.fx main>.section .button.primary{text-shadow:none}
+@media print{.fx-film{display:none}}

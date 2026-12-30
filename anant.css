@@ -1,0 +1,86 @@
+/* Scoped portfolio demo. The canvas follows the cream and maroon
+   AnantWebs theme, with the portfolio controls outside the page. */
+.aw-overview[hidden],.aw [hidden]{display:none!important}
+#preview.has-editor{width:min(96vw,1280px);overflow:hidden}
+.has-editor .preview-bar{padding:11px 20px}
+.has-editor .preview-bar h2{font-size:1.25rem}
+.aw{background:#f6f3e9;color:#2d211f;line-height:1.4;--aw-red:#742219;--aw-ink:#302421;--aw-line:#ccbcb0;--aw-blue:#0865ce;display:flex;flex-direction:column;height:min(78vh,850px);height:min(78dvh,calc(92dvh - 90px),850px);color-scheme:light;text-shadow:none}
+.aw button,.aw input,.aw select{color:inherit;font:inherit;line-height:1.35;letter-spacing:0}
+.aw button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border:1px solid #a69887;background:#fffdf6;border-radius:7px;padding:7px 12px;font-size:.9rem;font-weight:700;color:var(--aw-ink)}
+.aw button:hover{background:#f3e6d7}
+.aw :focus-visible{outline:3px solid #2870df;outline-offset:2px}
+.aw button:disabled{opacity:.4;cursor:default}
+.aw-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;background:#1b2034;padding:10px 20px;color:#d8dbeb}
+.aw-tools p{font-size:.94rem}
+.aw-tools>div{display:flex;gap:8px}
+.aw-tools button{color:white;background:#ffffff08;border-color:#ffffff35}
+.aw-tools button:hover{background:#ffffff27}
+.aw-tools button[data-aw="mode"]{background:#e1e6ff;color:#14192b}
+.aw-body{position:relative;display:flex;flex:1;min-height:0;overflow:hidden}
+.aw-page,.aw-panel{overscroll-behavior:contain;overflow-y:auto;min-height:0;scrollbar-width:thin}
+.aw-page{padding:16px;flex:1;min-width:0;container-type:inline-size}
+.aw-pane,.aw-gallery,.aw-extra{border:2px dotted #96675a;border-radius:6px;padding:10px;margin-bottom:13px}
+.aw-gallery,.aw-extra{border-width:1px;margin-bottom:0}
+.aw-control,.aw-maroon,.aw-panel-top,.aw-modules>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.aw-control{margin-bottom:12px;flex-wrap:wrap}
+.aw-control span{border-radius:6px;padding:4px 9px;background:var(--aw-red);color:white;font-weight:700;font-size:.875rem}
+.aw-maroon{position:relative;background:var(--aw-red);padding:10px 14px}
+.aw .aw-maroon>img{width:auto;height:clamp(36px,5vw,54px);max-width:min(62%,220px);object-fit:contain}
+.aw .aw-maroon>button{width:42px;height:42px;border:1px solid #ffffff4a;color:white;background:#ffffff09}
+.aw-menu{position:absolute;top:90%;right:12px;z-index:1;display:grid;gap:8px;min-width:188px;padding:14px;background:#fffcf5;border:1px solid var(--aw-line);border-radius:10px;box-shadow:0 12px 40px #240b0630}
+.aw .aw-title,.aw-copy,.aw-empty{font-size:clamp(1.2rem,2vw,1.9rem);font-weight:700;text-align:center;letter-spacing:0;margin:18px 0;line-height:1.45;overflow-wrap:anywhere}
+.aw-gallery .aw-control button{background:white;border:1px solid #ae9685}
+.aw-gallery .line-icon{height:18px;width:18px}
+.aw-cards{display:grid;grid-template-columns:repeat(var(--aw-cols,3),minmax(0,1fr));gap:24px 3%;margin:24px auto;width:95%}
+.aw-cards>div{text-align:center;min-width:0}
+.aw .aw-cards img{height:auto;max-height:none;object-fit:cover;width:100%;border-radius:10px;aspect-ratio:1.6}
+.aw-cards strong{display:block;font-size:clamp(1rem,1.6vw,1.4rem);margin:10px 0 0;color:var(--aw-red);text-decoration:underline;text-underline-offset:4px;line-height:1.55}
+.aw-cards p{line-height:1.5;margin:7px 0}
+.aw-panel{width:clamp(325px,33%,420px);background:#f9f7ef;border-left:1px solid #c9bcac;box-shadow:-8px 0 32px #4b1a0c18;animation:aw-in .32s cubic-bezier(.2,.8,.22,1)}
+@keyframes aw-in{from{transform:translateX(45px);opacity:0}}
+.aw-panel-top{padding:14px 16px;font-size:1.05rem;border-bottom:1px solid var(--aw-line)}
+.aw-panel-top button{font-size:1.5rem;padding:0;width:36px;flex:none;background:none;border:0}
+.aw-config,.aw-modules{display:grid;gap:16px;padding:18px}
+.aw-config h4{font-size:.9rem;color:#746559;text-transform:uppercase;letter-spacing:.055em}
+.aw-config label,.aw-config legend,.aw-extra label{font-size:.92rem;font-weight:700}
+.aw-config input:not([type="checkbox"]),.aw-extra input,.aw-config select,.aw-search{display:block;width:100%;padding:10px 12px;border-radius:6px;border:1px solid #c9bfb0;background:#fff;color:var(--aw-ink);font-size:1rem;margin-top:5px;font-weight:400}
+.aw-config input[readonly]{color:#796f63}
+.aw-config fieldset{padding:5px 14px;margin:0;border:1px solid var(--aw-line);border-radius:10px}
+.aw-config legend{padding-inline:6px}
+.aw-config fieldset label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:400;padding:10px 0;cursor:pointer}
+.aw-config fieldset label+label{border-top:1px solid #dddbd5}
+.aw-config input[type="checkbox"]{width:36px;height:21px;flex:none;border:0;appearance:none;margin:0;border-radius:999px;background:#bdb6aa;cursor:pointer}
+.aw-config input[type="checkbox"]:before{content:"";display:block;margin:3px;width:15px;height:15px;border-radius:50%;background:white;transition:transform .16s}
+.aw-config input[type="checkbox"]:checked{background:var(--aw-blue)}
+.aw-config input[type="checkbox"]:checked:before{transform:translateX(15px)}
+.aw-config button[type="submit"]{background:var(--aw-blue);color:white;border:0;padding:12px;font-size:1rem}
+.aw-config small{text-align:center;margin-top:-8px;color:#63564c}
+.aw-modules>div{border-top:1px solid var(--aw-line);padding-top:16px}
+.aw-preview .aw-control{display:none}
+.aw-preview :is(.aw-pane,.aw-extra,.aw-gallery){border-color:transparent;padding:0}
+@media(max-width:580px){
+  .aw-cards{gap:16px 8px;width:100%}
+  .aw-cards strong{font-size:.92rem;overflow-wrap:anywhere}
+  .aw-cards p{overflow-wrap:anywhere}
+  .aw-control{justify-content:space-between}
+  .aw-control span{max-width:100%}
+}
+@media(max-width:800px){
+  .aw-panel{position:absolute;inset:0 0 0 auto;width:min(100%,425px);box-shadow:-10px 0 0 100vw #150d0b65}
+  .aw-page{padding:8px}
+  .aw-control{gap:8px}
+  .aw-control span{font-size:.8rem}
+  .aw-tools{padding:9px 13px}
+  .aw-tools p{font-size:.875rem}
+  .aw-tools>div{margin-left:auto}
+  .aw button{min-height:41px}
+  .aw-pane,.aw-gallery{padding:7px}
+  .aw{height:calc(92dvh - 86px)}
+  .has-editor .preview-bar{padding:10px 13px}
+  .has-editor .preview-bar h2{font-size:1.04rem}
+}
+@media(max-height:480px){
+  .aw{height:calc(93dvh - 82px)}
+  .aw-tools p{display:none}
+  .aw-tools{padding:5px 10px;justify-content:end}
+}
